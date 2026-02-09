@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agendas | Visit Banjarmasin</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- CSS UTAMA -->
+</head>
+
+<body class="has-hero">
+
+  <!-- NAVBAR (SAMA PERSIS SEPERTI INDEX) -->
+  <div id="navbar-placeholder"></div>
+
+  <!-- HERO SECTION AGENDA -->
+  <section class="hero-section">
+    <div class="video-container">
+
+      <!-- HERO IMAGE -->
+      <div class="hero-image" style="background-image: url('./assets/images/agenda-hero.jpg');">
+      </div>
+
+      <div class="video-overlay"></div>
+    </div>
+
+    <div class="hero-content">
+      <h1>Events & Agendas</h1>
+      <p>Discover festivals, cultural events, and exciting activities in Banjarmasin</p>
+    </div>
+  </section>
+
+  <!-- ISI HALAMAN AGENDA -->
+  <section class="agenda-section">
+
+    <!-- Agendas Section -->
+    <section class="section-padding" id="agendas">
+      <div class="container">
+        <h2 class="section-title">Upcoming Events & Agendas</h2>
+        <div class="featured-grid">
+          <article class="editorial-item featured-large">
+            <div class="bg-image" style="background-image: url('assets/images/pasar-terapung.jpg');"></div>
+            <div class="overlay"></div>
+            <div class="content">
+              <h3>Pasar Terapung Lok Baintan</h3>
+              <p class="date"><i class="far fa-calendar"></i> Every Sunday</p>
+              <p>Experience the unique floating market culture of Banjarmasin.</p>
+            </div>
+          </article>
+          <div class="right-column">
+            <article class="editorial-item featured-medium">
+              <div class="bg-image" style="background-image: url('assets/images/jukung-hias.jpg');"></div>
+              <div class="overlay"></div>
+              <div class="content">
+                <h3>Jukung Hias Festival</h3>
+                <p class="date"><i class="far fa-calendar"></i> June 2024</p>
+                <p>Traditional decorated river boat from South Kalimantan.</p>
+              </div>
+            </article>
+            <article class="editorial-item featured-medium">
+              <div class="bg-image" style="background-image: url('assets/images/banjarmasinWeekArt.jpg');"></div>
+              <div class="overlay"></div>
+              <div class="content">
+                <h3>Banjarmasin Week Art</h3>
+                <p class="date"><i class="far fa-calendar"></i> July 2024</p>
+                <p>Annual creative arts festival celebrating Banjarmasin's culture.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="calendar-section">
+      <div class="calendar-header">
+        <button id="prevMonth">‹</button>
+        <h2 id="calendarTitle"></h2>
+        <button id="nextMonth">›</button>
+      </div>
+
+      <div class="calendar-grid">
+        <div class="day-name">Sun</div>
+        <div class="day-name">Mon</div>
+        <div class="day-name">Tue</div>
+        <div class="day-name">Wed</div>
+        <div class="day-name">Thu</div>
+        <div class="day-name">Fri</div>
+        <div class="day-name">Sat</div>
+
+        <!-- dates injected by JS -->
+      </div>
+    </section>
+
+
+    <!-- NEW GRID SECTION - REVERSE LAYOUT -->
+    <section class="section-padding" id="reverse-agendas">
+      <div class="container">
+        <h2 class="section-title">Sports & Activities</h2>
+        <div class="agenda-grid">
+          <!-- LEFT COLUMN: TWO SMALL CARDS (TOP-BOTTOM) -->
+          <div class="agenda-left">
+            <!-- TOP CARD -->
+            <a href="sport-activities-details.html#suria-hall" class="agenda-card small" style="text-decoration: none;">
+              <div class="bg-image" style="background-image: url('assets/images/agenda-hero.jpg');"></div>
+              <div class="overlay"></div>
+              <div class="agenda-info">
+                <span class="date"><i class="fas fa-table-tennis"></i> Badminton</span>
+                <h3>Suria Sports Hall</h3>
+                <p>Classic badminton hall with a vibrant community atmosphere.</p>
+              </div>
+            </a>
+
+            <!-- BOTTOM CARD -->
+            <a href="sport-activities-details.html#padel-tennis" class="agenda-card small"
+              style="text-decoration: none;">
+              <div class="bg-image" style="background-image: url('assets/images/agenda-hero.jpg');"></div>
+              <div class="overlay"></div>
+              <div class="agenda-info">
+                <span class="date"><i class="fas fa-fire"></i> Padel Tennis</span>
+                <h3>Padel Banjarmasin</h3>
+                <p>Experience the world's fastest growing racquet sport.</p>
+              </div>
+            </a>
+          </div>
+
+          <!-- RIGHT COLUMN: ONE LARGE CARD -->
+          <a href="sport-activities-details.html#upik-futsal" class="agenda-card large" style="text-decoration: none;">
+            <div class="bg-image" style="background-image: url('assets/images/agenda-hero.jpg');"></div>
+            <div class="overlay"></div>
+            <div class="agenda-info">
+              <span class="date"><i class="fas fa-futbol"></i> Futsal Arena</span>
+              <h3>Upik Futsal</h3>
+              <p>Premier futsal venue with high-quality synthetic grass and tournament standards.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- footer section -->
+  <div id="footer-placeholder"></div>
+
+  <!-- EVENT DETAIL POPUP MODAL -->
+  <div class="popup-overlay" id="eventModal">
+    <div class="popup-content">
+      <button class="close-btn" onclick="closeModal()">×</button>
+
+      <!-- Top Image -->
+      <div class="popup-image-container">
+        <img src="" alt="Event Image" id="modalImage" class="popup-image">
+      </div>
+
+      <div class="popup-body">
+        <div class="popup-header">
+          <h3 id="modalTitle">Event Title</h3>
+          <span class="popup-date" id="modalDate">Date</span>
+        </div>
+
+        <div class="popup-description" id="modalDesc">
+          Description goes here...
+        </div>
+
+        <!-- Location Box -->
+        <div class="popup-location-box" id="modalLocationBox">
+          <strong>Where:</strong>
+          <span id="modalLocation">Location Name</span>
+          <br>
+          <a href="#" id="modalMapLink" target="_blank"
+            style="font-size: 0.9rem; color: #3498db; text-decoration: none; margin-top: 5px; display:inline-block;">
+            <i class="fas fa-map-marker-alt"></i> View Map
+          </a>
+        </div>
+
+        <a href="#" id="modalReadMore" class="popup-btn-read" target="_blank">
+          Read More <i class="fas fa-external-link-alt"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+  <!-- Firebase Config -->
+  <script src="assets/js/firebase-config.js"></script>
+
+  <!-- JS UTAMA (SAMA SEPERTI INDEX) -->
+  <script src="assets/js/script.js"></script>
+
+</body>
+
+</html>

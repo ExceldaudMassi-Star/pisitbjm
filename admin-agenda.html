@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Manage Agenda | Visit Banjarmasin</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f4f4f9;
+            padding-top: 50px;
+        }
+
+        .admin-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #2c3e50;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        button.btn-primary {
+            width: 100%;
+            padding: 15px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button.btn-primary:hover {
+            background-color: #2980b9;
+        }
+
+        .success-message {
+            display: none;
+            background-color: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #555;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- LOGIN CONTAINER -->
+    <div id="loginContainer" class="admin-container">
+        <h2>Admin Login</h2>
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="loginEmail">Email</label>
+                <input type="email" id="loginEmail" required placeholder="admin@example.com">
+            </div>
+            <div class="form-group">
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" required placeholder="••••••••">
+            </div>
+            <button type="submit" class="btn-primary">Login</button>
+        </form>
+        <p style="text-align:center; margin-top:15px; font-size:0.9rem;">
+            Don't have an account? <a href="#" id="showRegister">Register here</a>
+        </p>
+    </div>
+
+    <!-- REGISTER CONTAINER (Hidden by default) -->
+    <div id="registerContainer" class="admin-container" style="display:none;">
+        <h2>Register Admin</h2>
+        <form id="registerForm">
+            <div class="form-group">
+                <label for="regEmail">Email</label>
+                <input type="email" id="regEmail" required placeholder="newadmin@example.com">
+            </div>
+            <div class="form-group">
+                <label for="regPassword">Password</label>
+                <input type="password" id="regPassword" required placeholder="Create password">
+            </div>
+            <button type="submit" class="btn-primary">Register</button>
+        </form>
+        <p style="text-align:center; margin-top:15px; font-size:0.9rem;">
+            Already have an account? <a href="#" id="showLogin">Login here</a>
+        </p>
+    </div>
+
+    <!-- ADMIN CONTENT (Hidden by default) -->
+    <div id="adminContent" class="admin-container" style="display: none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 20px;">
+            <h2 style="margin:0;">Add New Event</h2>
+            <button id="logoutBtn"
+                style="background:#e74c3c; color:white; border:none; padding:8px 15px; border-radius:5px; cursor:pointer;">Logout</button>
+        </div>
+
+        <div id="successMsg" class="success-message">Event successfully added to Firebase!</div>
+
+        <form id="addEventForm">
+            <div class="form-group">
+                <label for="eventTitle">Event Title</label>
+                <input type="text" id="eventTitle" required placeholder="Ex: Banjarmasin River Festival">
+            </div>
+
+            <div class="form-group">
+                <label for="eventDate">Event Date</label>
+                <input type="date" id="eventDate" required>
+            </div>
+
+            <div class="form-group">
+                <label for="eventDesc">Description</label>
+                <textarea id="eventDesc" rows="4" required placeholder="Enter event details..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="eventImage">Image URL (Optional)</label>
+                <input type="url" id="eventImage" placeholder="https://example.com/image.jpg">
+            </div>
+
+            <div class="form-group">
+                <label for="eventLocation">Location Name</label>
+                <input type="text" id="eventLocation" placeholder="Ex: Taman Kamboja">
+            </div>
+
+            <div class="form-group">
+                <label for="eventMapLink">Google Maps Link (Optional)</label>
+                <input type="url" id="eventMapLink" placeholder="https://maps.google.com/...">
+            </div>
+
+            <div class="form-group">
+                <label for="readMoreLink">Read More / Ticket Link (Optional)</label>
+                <input type="url" id="readMoreLink" placeholder="https://...">
+            </div>
+
+            <button type="submit" class="btn-primary">Save Event</button>
+        </form>
+
+        <!-- MANAGE EVENTS SECTION -->
+        <div style="margin-top: 40px; border-top: 2px solid #ddd; padding-top: 30px;">
+            <h2 style="margin-bottom: 20px;">Manage Existing Events</h2>
+            <div id="eventList" style="display: grid; gap: 15px;">
+                <!-- Events will be loaded here -->
+                <p>Loading events...</p>
+            </div>
+        </div>
+
+        <div style="margin-top: 30px; border-top: 1px solid #eee; padding-top: 20px;">
+            <h3>Current Admins</h3>
+            <ul id="adminList" style="list-style: none; padding: 0; color: #555;">
+                <!-- Admin list injected here -->
+            </ul>
+        </div>
+
+        <a href="agenda.html" class="back-link">← Back to Agenda Page</a>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+    <!-- Firebase Config -->
+    <script src="assets/js/firebase-config.js"></script>
+
+    <script>
+        // UI Elements
+        const loginContainer = document.getElementById('loginContainer');
+        const registerContainer = document.getElementById('registerContainer');
+        const adminContent = document.getElementById('adminContent');
+        const adminList = document.getElementById('adminList');
+
+        // Toggle Login/Register
+        document.getElementById('showRegister').onclick = (e) => {
+            e.preventDefault();
+            loginContainer.style.display = 'none';
+            registerContainer.style.display = 'block';
+        };
+        document.getElementById('showLogin').onclick = (e) => {
+            e.preventDefault();
+            registerContainer.style.display = 'none';
+            loginContainer.style.display = 'block';
+        };
+
+        // AUTH STATE LISTENER
+        firebase.auth().onAuthStateChanged((user) => {
+            if (user) {
+                // User is signed in.
+                console.log("Logged in as:", user.email);
+                loginContainer.style.display = 'none';
+                registerContainer.style.display = 'none';
+                adminContent.style.display = 'block';
+
+                // Add user to database if not exists (simple tracking)
+                saveAdminToDB(user);
+                loadAdminList();
+                loadEvents(); // Fetch events to manage
+            } else {
+                // User is signed out.
+                console.log("Logged out");
+                loginContainer.style.display = 'block';
+                adminContent.style.display = 'none';
+            }
+        });
+
+        // REGISTER FUNCTION
+        document.getElementById('registerForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('regEmail').value;
+            const password = document.getElementById('regPassword').value;
+
+            firebase.auth().createUserWithEmailAndPassword(email, password)
+                .then((userCredential) => {
+                    alert("Registration successful! Welcome " + userCredential.user.email);
+                })
+                .catch((error) => {
+                    alert("Error: " + error.message);
+                });
+        });
+
+        // LOGIN FUNCTION
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            firebase.auth().signInWithEmailAndPassword(email, password)
+                .then((userCredential) => {
+                    // Signed in successfully
+                })
+                .catch((error) => {
+                    console.error("Login Error:", error);
+                    let msg = "Login failed. Please check your credentials.";
+
+                    if (error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password') {
+                        msg = "Incorrect email or password.";
+                    } else if (error.message && error.message.includes('INVALID_LOGIN_CREDENTIALS')) {
+                        msg = "Incorrect email or password.";
+                    } else {
+                        // Clean up message if it is huge
+                        try {
+                            // Try to see if message is JSON string
+                            if (error.message.startsWith('{')) {
+                                const parsed = JSON.parse(error.message);
+                                if (parsed.error && parsed.error.message === 'INVALID_LOGIN_CREDENTIALS') {
+                                    msg = "Incorrect email or password.";
+                                } else {
+                                    msg = parsed.error.message || error.message;
+                                }
+                            } else {
+                                msg = error.message;
+                            }
+                        } catch (e) {
+                            msg = error.message;
+                        }
+                    }
+                    alert(msg);
+                });
+        });
+
+        // LOGOUT FUNCTION
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            firebase.auth().signOut().then(() => {
+                alert("Logged out successfully");
+            });
+        });
+
+        // SAVE ADMIN TO FIRESTORE
+        function saveAdminToDB(user) {
+            const db = firebase.firestore();
+            db.collection("admins").doc(user.uid).set({
+                email: user.email,
+                lastLogin: firebase.firestore.FieldValue.serverTimestamp()
+            }, { merge: true });
+        }
+
+        // LOAD ADMIN LIST
+        function loadAdminList() {
+            const db = firebase.firestore();
+            adminList.innerHTML = 'Loading...';
+
+            db.collection("admins").get().then((querySnapshot) => {
+                adminList.innerHTML = '';
+                querySnapshot.forEach((doc) => {
+                    const data = doc.data();
+                    const li = document.createElement('li');
+                    li.innerHTML = `<i class="fas fa-user-shield"></i> ${data.email}`;
+                    li.style.padding = "5px 0";
+                    li.style.borderBottom = "1px solid #eee";
+                    adminList.appendChild(li);
+                });
+            });
+        }
+
+        // ADD EVENT FUNCTION (Existing)
+        document.getElementById('addEventForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            // Check auth again just in case
+            if (!firebase.auth().currentUser) {
+                alert("You must be logged in!");
+                return;
+            }
+
+            // 1. Get Values
+            const title = document.getElementById('eventTitle').value;
+            const date = document.getElementById('eventDate').value;
+            const desc = document.getElementById('eventDesc').value;
+            const image = document.getElementById('eventImage').value;
+            const location = document.getElementById('eventLocation').value;
+            const mapLink = document.getElementById('eventMapLink').value;
+            const readMoreLink = document.getElementById('readMoreLink').value;
+
+            // 2. Create Event Object
+            const newEvent = {
+                id: Date.now().toString(), // unique ID as string
+                title,
+                date,
+                desc,
+                image,
+                location,
+                mapLink,
+                readMoreLink,
+                createdBy: firebase.auth().currentUser.email, // Track who added it
+                createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            };
+
+            // 3. Save to Firestore
+            const db = firebase.firestore();
+            db.collection("events").add(newEvent)
+                .then((docRef) => {
+                    // 4. Show success & reset
+                    const msg = document.getElementById('successMsg');
+                    msg.style.display = 'block';
+                    document.getElementById('addEventForm').reset();
+
+                    loadEvents(); // Reload list
+
+                    setTimeout(() => { msg.style.display = 'none'; }, 3000);
+                })
+                .catch((error) => {
+                    console.error("Error adding document: ", error);
+                    alert("Error saving event: " + error.message);
+                });
+        });
+
+        // LOAD EVENTS FUNCTION
+        function loadEvents() {
+            const eventList = document.getElementById('eventList');
+            const db = firebase.firestore();
+            const currentUser = firebase.auth().currentUser;
+
+            db.collection("events").orderBy("date", "asc").get().then((querySnapshot) => {
+                eventList.innerHTML = ''; // clear current
+
+                if (querySnapshot.empty) {
+                    eventList.innerHTML = '<p>No events found.</p>';
+                    return;
+                }
+
+                querySnapshot.forEach((doc) => {
+                    const data = doc.data();
+                    const item = document.createElement('div');
+                    item.style.background = "#f9f9f9";
+                    item.style.padding = "15px";
+                    item.style.borderRadius = "8px";
+                    item.style.border = "1px solid #eee";
+                    item.style.display = "flex";
+                    item.style.justifyContent = "space-between";
+                    item.style.alignItems = "center";
+
+                    // Check if current user is the creator
+                    const isCreator = (data.createdBy === currentUser.email);
+
+                    let deleteBtn = '';
+                    if (isCreator) {
+                        deleteBtn = `
+                        <button onclick="deleteEvent('${doc.id}')" style="background: #e74c3c; color: white; border: none; padding: 8px 15px; border-radius: 6px; cursor: pointer; font-size: 0.9rem;">
+                            Delete
+                        </button>`;
+                    } else {
+                        deleteBtn = `<span style="font-size: 0.8rem; color: #999;">(Created by ${data.createdBy || 'Unknown'})</span>`;
+                    }
+
+                    item.innerHTML = `
+                        <div>
+                            <strong style="font-size: 1.1rem; display:block;">${data.title}</strong>
+                            <span style="color: #777; font-size: 0.9rem;">${data.date}</span>
+                        </div>
+                        ${deleteBtn}
+                    `;
+                    eventList.appendChild(item);
+                });
+            });
+        }
+
+        // DELETE EVENT FUNCTION
+        window.deleteEvent = function (docId) {
+            if (confirm("Are you sure you want to delete this event? This cannot be undone.")) {
+                const db = firebase.firestore();
+                db.collection("events").doc(docId).delete().then(() => {
+                    alert("Event deleted successfully!");
+                    loadEvents(); // Refresh list
+                }).catch((error) => {
+                    console.error("Error removing document: ", error);
+                    alert("Error eliminating event: " + error.message);
+                });
+            }
+        };
+    </script>
+
+</body>
+
+</html>

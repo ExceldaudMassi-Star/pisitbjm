@@ -1,0 +1,1668 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1400px;
+    /* Increased width to give more space */
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section-padding {
+    padding: 60px 0;
+    /* Reduced padding to bring sections closer together */
+}
+
+.bg-light {
+    background-color: #f8f9fa;
+}
+
+/* Navigation Styles */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: transparent;
+    backdrop-filter: none;
+    box-shadow: none;
+    transition: all 0.3s ease;
+}
+
+.navbar.scrolled {
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Transition for navbar links when navbar background changes */
+.nav-link {
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    margin-left: 30px;
+    transition: color 0.3s;
+    position: relative;
+}
+
+/* Transition for navbar links when navbar background changes */
+.navbar:not(.scrolled) .nav-link,
+.navbar:not(.scrolled) .logo h2 {
+    color: white;
+}
+
+.navbar.scrolled .nav-link,
+.navbar.scrolled .logo h2 {
+    color: #2c3e50;
+}
+
+.nav-link:hover {
+    color: #3498db;
+}
+
+.navbar.scrolled .nav-link:hover {
+    color: #3498db;
+}
+
+.nav-link.btn-contact {
+    background: #3498db;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 30px;
+    margin-left: 20px;
+}
+
+.navbar.scrolled .nav-link.btn-contact {
+    background: #3498db;
+    color: white;
+}
+
+.navbar.scrolled .nav-link.btn-contact:hover {
+    background: #2980b9;
+    color: white;
+}
+
+/* Ensure logo is visible in both states */
+.logo h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: white;
+    transition: color 0.3s;
+}
+
+.navbar.scrolled .logo h2 {
+    color: #2c3e50;
+}
+
+.logo span {
+    color: #3498db;
+}
+
+.navbar.scrolled .logo span {
+    color: #3498db;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+}
+
+.logo h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #2c3e50;
+}
+
+.logo span {
+    color: #3498db;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    margin-left: 30px;
+    transition: color 0.3s;
+    position: relative;
+}
+
+.navbar.scrolled .nav-link {
+    color: #2c3e50;
+}
+
+.nav-link:hover {
+    color: #3498db;
+}
+
+.navbar.scrolled .nav-link:hover {
+    color: #3498db;
+}
+
+.nav-link.btn-contact {
+    background: #3498db;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 30px;
+    margin-left: 20px;
+}
+
+.nav-link.btn-contact:hover {
+    background: #2980b9;
+    color: white;
+}
+
+.navbar.scrolled .nav-link.btn-contact {
+    background: #3498db;
+    color: white;
+}
+
+.navbar.scrolled .nav-link.btn-contact:hover {
+    background: #2980b9;
+    color: white;
+}
+
+/* Ensure logo is visible in both states */
+.logo h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: white;
+}
+
+.navbar.scrolled .logo h2 {
+    color: #2c3e50;
+}
+
+.logo span {
+    color: #3498db;
+}
+
+.navbar.scrolled .logo span {
+    color: #3498db;
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.bar {
+    width: 25px;
+    height: 3px;
+    background-color: #2c3e50;
+    margin: 3px 0;
+    transition: 0.3s;
+}
+
+/* Hero Section with Video Background */
+.hero-section {
+    height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: white;
+    text-align: center;
+}
+
+/* Parallax effect for hero content */
+.hero-content.parallax-scroll {
+    transform: translateZ(0);
+}
+
+.video-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.hero-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    object-fit: cover;
+    object-position: center;
+}
+
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.7) 100%);
+    z-index: -1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    max-width: 800px;
+    padding: 0 20px;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+.hero-btns {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    padding: 15px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.btn-primary {
+    background: #3498db;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #2980b9;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: white;
+    border-color: white;
+}
+
+.btn-secondary:hover {
+    background: white;
+    color: #3498db;
+    transform: translateY(-3px);
+}
+
+/* Section Titles */
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+    color: #2c3e50;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: #3498db;
+    border-radius: 2px;
+}
+
+/* Featured Grid for Events */
+.featured-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 10px;
+    /* Further reduced gap to make it more compact */
+}
+
+.right-column {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    /* Further reduced gap to make it more compact */
+}
+
+.editorial-item {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    /* Align content to bottom */
+}
+
+.bg-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: transform 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: -1;
+}
+
+.editorial-item:hover .bg-image {
+    transform: scale(1.03);
+    /* Apply zoom effect only to the background image - reduced to 3% */
+}
+
+.featured-large {
+    height: 631px;
+    /* Increased height */
+}
+
+.featured-medium {
+    height: 310px;
+    /* Increased height */
+}
+
+.editorial-item:hover {
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.3) 70%, transparent 100%);
+}
+
+.content {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    color: white;
+    z-index: 2;
+    max-width: 80%;
+}
+
+.content h3 {
+    font-size: 1.6rem;
+    margin-bottom: 10px;
+    color: white;
+}
+
+.content .date {
+    color: #3498db;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+}
+
+.content .date i {
+    margin-right: 8px;
+}
+
+.content p {
+    margin-bottom: 0;
+    font-size: 0.95rem;
+}
+
+/* Attractions Grid */
+.attractions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.attraction-card {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+    width: 100%;
+    aspect-ratio: 16/9;
+    /* Landscape Ratio */
+}
+
+.attraction-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.attraction-img {
+    width: 100%;
+    height: 100%;
+}
+
+.attraction-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.attraction-card:hover .attraction-img img {
+    transform: scale(1.05);
+}
+
+/* Overlay content container */
+.attraction-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+    padding: 20px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    text-align: center;
+}
+
+/* Hide description paragraph */
+.attraction-info p {
+    display: none;
+}
+
+/* Link Button Click Hack */
+.attraction-info .btn-small {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Make it cover the card */
+    opacity: 0;
+    z-index: 10;
+    text-indent: -9999px;
+}
+
+.attraction-info h3 {
+    color: white;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin: 0;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+    width: 100%;
+    padding-bottom: 10px;
+}
+
+/* Culinary Section Updates */
+.culinary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.culinary-card {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+    width: 100%;
+    aspect-ratio: 16/9;
+    /* Landscape Ratio */
+    display: block;
+    /* Ensure anchor behaves like block */
+}
+
+.culinary-card:hover {
+    transform: translateY(-5px);
+}
+
+.culinary-img {
+    width: 100%;
+    height: 100%;
+}
+
+.culinary-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.culinary-card:hover .culinary-img img {
+    transform: scale(1.05);
+}
+
+.culinary-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+    padding: 20px;
+    z-index: 2;
+    text-align: center;
+}
+
+.culinary-info h3 {
+    color: white;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin: 0;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+    padding-bottom: 10px;
+}
+
+.culinary-info p {
+    display: none;
+}
+
+/* Map Container */
+.map-container {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    height: 500px;
+}
+
+/* Footer */
+.footer {
+    background: #2c3e50;
+    color: white;
+    padding: 60px 0 20px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-col h3,
+.footer-col h4 {
+    margin-bottom: 20px;
+    color: #3498db;
+}
+
+.footer-col p {
+    margin-bottom: 10px;
+}
+
+.social-links {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.social-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: #34495e;
+    color: white;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+    background: #3498db;
+    transform: translateY(-5px);
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col ul li {
+    margin-bottom: 10px;
+}
+
+.footer-col ul li a {
+    color: #bdc3c7;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-col ul li a:hover {
+    color: #3498db;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid #34495e;
+    color: #bdc3c7;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .container {
+        padding: 0 30px;
+    }
+}
+
+@media (max-width: 992px) {
+    .hero-content h1 {
+        font-size: 2.8rem;
+    }
+
+    .section-title {
+        font-size: 2.2rem;
+    }
+
+    .events-grid,
+    .attractions-grid,
+    .culinary-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .hamburger {
+        display: flex;
+    }
+
+    .hamburger.active .bar:nth-child(2) {
+        opacity: 0;
+    }
+
+    .hamburger.active .bar:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+
+    .hamburger.active .bar:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+
+    .nav-menu {
+        position: fixed;
+        left: -100%;
+        top: 70px;
+        flex-direction: column;
+        background-color: white;
+        width: 100%;
+        text-align: center;
+        transition: 0.3s;
+        box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+        padding: 20px 0;
+    }
+
+    .nav-menu.active {
+        left: 0;
+    }
+
+    .nav-link {
+        margin: 15px 0;
+        display: block;
+    }
+
+    .nav-link.btn-contact {
+        margin: 15px auto;
+        display: inline-block;
+        width: 80%;
+    }
+
+    .hero-content h1 {
+        font-size: 2.2rem;
+    }
+
+    .hero-content p {
+        font-size: 1rem;
+    }
+
+    .hero-btns {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .map-container {
+        height: 400px;
+    }
+
+    .events-grid,
+    .attractions-grid,
+    .culinary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-padding {
+        padding: 60px 0;
+    }
+}
+
+@media (max-width: 576px) {
+    .section-padding {
+        padding: 50px 0;
+    }
+
+    .hero-content h1 {
+        font-size: 1.8rem;
+    }
+
+    .hero-content p {
+        font-size: 0.9rem;
+    }
+
+    .btn {
+        padding: 12px 25px;
+        font-size: 0.9rem;
+    }
+
+    .section-title {
+        font-size: 1.8rem;
+    }
+
+    .map-container {
+        height: 300px;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .social-links {
+        justify-content: center;
+    }
+
+    .footer-col ul {
+        padding: 0;
+        display: inline-block;
+        text-align: left;
+    }
+}
+
+@media (max-width: 400px) {
+    .hero-content h1 {
+        font-size: 1.6rem;
+    }
+
+    .nav-container {
+        padding: 0 15px;
+    }
+
+    .container {
+        padding: 0 15px;
+    }
+}
+
+/* Parallax Scrolling Effect */
+.parallax-scroll {
+    transform: translateZ(-1px) scale(2);
+}
+
+/* Animation for elements when they come into view */
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.animate-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Fade effect for hero content on scroll */
+.hero-fade {
+    opacity: 1;
+    transition: opacity 0.5s ease-out;
+}
+
+.hero-fade.fade-out {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.hero-image {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+}
+
+.video-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    /* ← UBAH ANGKA INI */
+    z-index: 1;
+}
+
+
+.hero-video,
+.hero-image {
+    will-change: transform;
+    transition: transform 0.1s linear;
+}
+
+/* ===============================
+   AGENDA GRID
+================================ */
+.agenda-section {
+    padding: 80px 6%;
+    background: #f9f9f9;
+}
+
+.agenda-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    /* Card kecil lebih sempit, card besar lebih lebar */
+    gap: 10px;
+    /* Same as featured-grid */
+}
+
+/* LEFT SIDE */
+.agenda-left {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 10px;
+    /* Same as right-column */
+}
+
+/* CARD BASE */
+.agenda-card {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    /* Align content to bottom */
+}
+
+.agenda-card .bg-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: transform 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: -1;
+}
+
+.agenda-card:hover .bg-image {
+    transform: scale(1.03);
+    /* Apply zoom effect only to the background image - reduced to 3% */
+}
+
+.agenda-card:hover {
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+.agenda-card .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.3) 70%, transparent 100%);
+}
+
+/* CARD INFO */
+.agenda-info {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    color: white;
+    z-index: 2;
+    max-width: 80%;
+}
+
+.agenda-info .date {
+    color: #3498db;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    opacity: 0.85;
+}
+
+.agenda-info .date i {
+    margin-right: 8px;
+}
+
+.agenda-info h3 {
+    font-size: 1.6rem;
+    margin-bottom: 10px;
+    color: white;
+    margin-top: 6px;
+    font-weight: 600;
+}
+
+.agenda-info p {
+    margin-bottom: 0;
+    font-size: 0.95rem;
+    margin-top: 8px;
+    opacity: 0.9;
+}
+
+/* SIZE CONTROL */
+.agenda-card.small {
+    height: 310px;
+    /* Same as featured-medium */
+}
+
+.agenda-card.large {
+    height: 631px;
+    /* Same as featured-large */
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .agenda-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .agenda-card.large {
+        height: 260px;
+    }
+}
+
+
+
+.calendar-section {
+    padding: 80px 6%;
+    background: #fff;
+}
+
+.calendar-container {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 40px;
+}
+
+/* CALENDAR */
+.calendar-box {
+    border: 1px solid #ddd;
+    border-radius: 16px;
+    padding: 20px;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.calendar-days,
+.calendar-dates {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+}
+
+.calendar-days span {
+    font-size: 12px;
+    font-weight: 600;
+    color: #777;
+}
+
+.calendar-dates div {
+    padding: 10px;
+    cursor: pointer;
+    position: relative;
+}
+
+.calendar-dates div.event::after {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: #ff6b6b;
+    border-radius: 50%;
+    position: absolute;
+    bottom: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.calendar-dates div.active {
+    background: #111;
+    color: #fff;
+    border-radius: 8px;
+}
+
+/* ADMIN */
+.admin-event {
+    margin-top: 60px;
+    max-width: 400px;
+}
+
+.admin-event input,
+.admin-event textarea {
+    width: 100%;
+    margin-bottom: 12px;
+    padding: 10px;
+}
+
+
+/* ===============================
+   MONTHLY EVENT CALENDAR
+================================ */
+.calendar-section {
+    padding: 80px 6%;
+    background: #fff;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.calendar-header h2 {
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.calendar-header button {
+    font-size: 22px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.day-name {
+    padding: 12px;
+    text-align: center;
+    font-weight: 600;
+    background: #f5f5f5;
+    border-bottom: 1px solid #ddd;
+}
+
+.calendar-cell {
+    min-height: 120px;
+    padding: 8px;
+    border-right: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+.calendar-cell:nth-child(7n) {
+    border-right: none;
+}
+
+.date-number {
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.event-box {
+    margin-top: 6px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    background: #111;
+    color: #fff;
+    font-size: 12px;
+}
+
+.event-box p {
+    margin-top: 4px;
+    font-size: 11px;
+    opacity: 0.85;
+}
+
+
+
+/* ===============================
+   HERO IMAGE (NON VIDEO)
+================================ */
+.hero-section.hero-image {
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.hero-image-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('../images/attractions-hero.jpg');
+    background-size: cover;
+    background-position: center;
+    transform: translateZ(0);
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+
+
+/* ===============================
+   ATTRACTIONS SECTION
+================================ */
+.attractions-section {
+    padding: 80px 6%;
+    background: #fff;
+}
+
+.attractions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+}
+
+.attraction-card {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    transition: transform .3s ease;
+}
+
+.attraction-card:hover {
+    transform: translateY(-6px);
+}
+
+.attraction-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.attraction-card h3 {
+    padding: 16px 16px 0;
+}
+
+.attraction-card p {
+    padding: 8px 16px 16px;
+    font-size: 14px;
+    color: #555;
+}
+
+/* Ensure no parallax effect on attractions section */
+.attractions-section .parallax-scroll,
+.section-padding.bg-light .parallax-scroll {
+    transform: none;
+}
+
+/* ==========================================================================
+   [NEW] STYLE UNTUK HALAMAN ATTRACTION-DETAILS.HTML
+   (Bagian ini ditambahkan untuk fitur sticky map dan layout artikel)
+   ========================================================================== */
+
+/* ==========================================================================
+   [NEW] STYLE UNTUK HALAMAN ATTRACTION-DETAILS.HTML
+   (Refined 'Visit Philly' Style Layout)
+   ========================================================================== */
+
+/* DETAIL PAGE SECTION */
+.detail-page-section {
+    background-color: #fff;
+    padding-top: 80px;
+}
+
+/* Layout Grid */
+.attraction-detail-container {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    /* Lebar Sidebar fix 340px */
+    gap: 60px;
+    position: relative;
+    max-width: 1200px;
+    /* Sedikit lebih sempit agar enak dibaca */
+    margin: 0 auto;
+}
+
+/* LEFT COLUMN: ARTIKEL */
+.content-column {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    /* Gap dihandle oleh margin bottom artikel */
+}
+
+.attraction-article {
+    margin-bottom: 60px;
+    scroll-margin-top: 100px;
+    /* Agar saat diklik link tidak tertutup header */
+}
+
+.article-title {
+    font-size: 2.8rem;
+    /* Judul Besar */
+    font-weight: 800;
+    line-height: 1.1;
+    color: #1a1a1a;
+    margin-bottom: 24px;
+    letter-spacing: -0.5px;
+}
+
+.attraction-article img {
+    display: block;
+    width: 90%;
+    /* Tidak full width agar lebih manis */
+    max-height: 400px;
+    /* Batasi tinggi agar tidak terlalu dominan */
+    margin: 0 auto 25px auto;
+    /* Center image */
+    object-fit: cover;
+    border-radius: 12px;
+    /* Lebih rounded */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    /* Soft shadow */
+}
+
+
+.article-meta {
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #333;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
+    display: flex;
+    gap: 20px;
+}
+
+.meta-item i {
+    margin-right: 8px;
+    color: #3498db;
+}
+
+.attraction-article p {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: #333;
+    margin-bottom: 20px;
+    font-family: 'Georgia', serif;
+    /* Font serif agar nyaman dibaca seperti artikel editorial */
+}
+
+.article-footer {
+    background: #f9f9f9;
+    padding: 20px;
+    border-left: 4px solid #3498db;
+    margin-top: 30px;
+}
+
+.article-footer p {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    margin-bottom: 15px;
+}
+
+.btn-read-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #e74c3c;
+    /* Warna merah seperti referensi */
+    color: white;
+    padding: 12px 24px;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: background 0.3s;
+}
+
+.btn-read-more:hover {
+    background-color: #c0392b;
+}
+
+.article-divider {
+    border: none;
+    border-top: 1px solid #ddd;
+    margin: 0 0 60px 0;
+}
+
+/* RIGHT COLUMN: STICKY SIDEBAR */
+.sidebar-column {
+    position: relative;
+    /* Height 100% dari container */
+    height: 100%;
+}
+
+.sticky-wrapper {
+    position: sticky;
+    top: 100px;
+    /* Sticky top offset */
+    /* Max height set to viewport height minus header offset */
+    height: calc(100vh - 120px);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow: hidden;
+    /* Prevent overflow */
+}
+
+/* MAP CONTAINER IN SIDEBAR */
+.sidebar-map-container {
+    flex: 0 0 250px;
+    /* Fix height for map */
+    position: relative;
+    border: 1px solid #ddd;
+}
+
+#sticky-map {
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+}
+
+.map-expander {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    text-align: center;
+    padding: 5px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    z-index: 11;
+    display: none;
+    /* Hide for now */
+}
+
+/* SIDEBAR NAVIGATION LIST */
+.sidebar-nav {
+    flex: 1;
+    /* Sisa space untuk list */
+    overflow-y: auto;
+    /* Scrollable internal list */
+    padding-right: 5px;
+    scrollbar-width: thin;
+    scrollbar-color: #ccc #f1f1f1;
+}
+
+.sidebar-nav h3 {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    color: #e74c3c;
+    border-bottom: 2px solid #e74c3c;
+    padding-bottom: 5px;
+    display: inline-block;
+}
+
+.sidebar-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-nav li {
+    margin-bottom: 0;
+    border-bottom: 1px solid #eee;
+}
+
+/* ==========================================================================
+   EVENT POPUP MODAL (REDESIGN)
+   ========================================================================== */
+.popup-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    padding: 20px;
+}
+
+.popup-overlay.active {
+    display: flex;
+    opacity: 1;
+}
+
+.popup-content {
+    background: white;
+    width: 100%;
+    max-width: 800px;
+    /* Wider modal like reference */
+    border-radius: 0;
+    /* Removing radius for cleaner look or keeping small */
+    padding: 0;
+    position: relative;
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    max-height: 90vh;
+    /* Scrollable if too tall */
+    overflow-y: auto;
+}
+
+.popup-overlay.active .popup-content {
+    transform: translateY(0);
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: white;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: #333;
+    z-index: 10;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.close-btn:hover {
+    color: #e74c3c;
+}
+
+/* Modal Internal Layout */
+.popup-image-container {
+    width: 100%;
+    height: 400px;
+    position: relative;
+    background: #f0f0f0;
+}
+
+.popup-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Cover full area */
+    display: block;
+}
+
+.popup-body {
+    padding: 30px;
+}
+
+.popup-header h3 {
+    margin-top: 0;
+    color: #111;
+    font-size: 2.5rem;
+    /* Large Headline */
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 5px;
+    letter-spacing: -1px;
+}
+
+.popup-date {
+    display: block;
+    color: #e74c3c;
+    /* Red Date */
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    /* Match reference style possibility */
+}
+
+.popup-description {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: #333;
+    margin-bottom: 25px;
+    font-family: 'Poppins', sans-serif;
+    /* Clean font */
+    border-bottom: 1px solid #eee;
+    padding-bottom: 20px;
+}
+
+.popup-location-box {
+    margin-bottom: 25px;
+    font-size: 1rem;
+    color: #555;
+    background: #f9f9f9;
+    padding: 15px;
+    border-left: 4px solid #3498db;
+}
+
+.popup-location-box strong {
+    color: #2c3e50;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.popup-btn-read {
+    display: inline-block;
+    background-color: #e74c3c;
+    /* Red button */
+    color: white;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 12px 25px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    transition: background 0.3s;
+}
+
+.popup-btn-read:hover {
+    background-color: #c0392b;
+}
+
+.popup-btn-read i {
+    margin-left: 5px;
+}
+
+.nav-item {
+    display: block;
+    padding: 12px 0;
+    color: #555;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.2s;
+    font-size: 0.95rem;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    color: #e74c3c;
+    padding-left: 5px;
+    font-weight: 700;
+}
+
+/* RESPONSIVE */
+@media (max-width: 992px) {
+    .attraction-detail-container {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar-column {
+        display: none;
+        /* Hide sidebar on mobile */
+    }
+
+    .article-title {
+        font-size: 2rem;
+    }
+}
+
+/* Section Introduction Text */
+.section-intro-text {
+    max-width: 900px;
+    margin: -20px auto 50px;
+    /* Pull up closer to title, push down grid */
+    text-align: center;
+    font-size: 1.1rem;
+    color: #555;
+    line-height: 1.8;
+}
+
+.section-intro-text p {
+    margin-bottom: 20px;
+}
+
+.section-intro-text strong {
+    color: #3498db;
+    /* Highlight color matches theme */
+    font-weight: 600;
+}
+
+.intro-divider {
+    border: 0;
+    height: 1px;
+    background-image: linear-gradient(to right, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0));
+    margin-bottom: 50px;
+    margin-top: -30px;
+    /* Pull up closer to text */
+}

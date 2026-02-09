@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attraction Details | Visit Banjarmasin</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <!-- LEAFLET CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+</head>
+
+<body>
+
+    <!-- NAVBAR PLACEHOLDER -->
+    <div id="navbar-placeholder"></div>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section" style="height: 50vh; min-height: 400px;">
+        <div class="video-container">
+            <div class="hero-image" style="background-image: url('assets/images/attractions-hero.jpg');"></div>
+            <div class="video-overlay"></div>
+        </div>
+        <div class="hero-content" style="margin-top: 80px;">
+            <h1>Must-Visit Attractions in Banjarmasin</h1>
+            <p>A curated guide to the best experiences in the River City</p>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <section class="section-padding detail-page-section">
+        <div class="container attraction-detail-container">
+
+            <!-- LEFT COLUMN: CONTENT STREAM -->
+            <div class="content-column">
+
+                <!-- 1. PASAR TERAPUNG -->
+                <article id="pasar-terapung" class="attraction-article" data-lat="-3.3197" data-lng="114.5939"
+                    data-zoom="15">
+                    <h2 class="article-title">Pasar Terapung Lok Baintan</h2>
+                    <img src="assets/images/pasar-terapung.jpg" alt="Pasar Terapung Lok Baintan">
+
+                    <div class="article-meta">
+                        <span class="meta-item"><i class="far fa-clock"></i> Best time: 06:00 AM - 09:00 AM</span>
+                    </div>
+
+                    <p>The Lok Baintan Floating Market is a traditional market that has existed for hundreds of years.
+                        Traders, mostly women, sell their garden produce using small boats called 'jukung'. The
+                        transaction activity usually happens from dawn until around 9 AM.</p>
+                    <p>Visitors can rent a boat to experience the market up close and even buy fruits, vegetables, and
+                        traditional cakes directly from the floating vendors. It's a photographer's paradise offering
+                        vibrant colors and unique cultural interactions.</p>
+
+                    <div class="article-footer">
+                        <p><strong>Where:</strong> Lok Baintan, Sungai Tabuk, Banjar Regency</p>
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=-3.3197,114.5939" target="_blank"
+                            class="btn-read-more">Get Directions <i class="fas fa-location-arrow"></i></a>
+                    </div>
+                </article>
+
+                <hr class="article-divider">
+
+                <!-- 2. JEMBATAN BARITO -->
+                <article id="jembatan-barito" class="attraction-article" data-lat="-3.2167" data-lng="114.5500"
+                    data-zoom="14">
+                    <h2 class="article-title">Jembatan Barito</h2>
+                    <img src="assets/images/jembatan-barito.jpg" alt="Jembatan Barito">
+
+                    <div class="article-meta">
+                        <span class="meta-item"><i class="far fa-clock"></i> Open 24 Hours</span>
+                    </div>
+
+                    <p>Spanning the mighty Barito River, this suspension bridge is a marvel of engineering and a key
+                        landmark of South Kalimantan. It offers breathtaking views, especially during sunset, making it
+                        a favorite spot for locals and tourists alike.</p>
+                    <p>Under the bridge, there is a small island called Bakut Island, which is a habitat for Proboscis
+                        Monkeys (Bekantan), the mascot of South Kalimantan. Seeing them in their natural habitat is a
+                        rare treat.</p>
+
+                    <div class="article-footer">
+                        <p><strong>Where:</strong> Barito River, Access via Trans-Kalimantan Highway</p>
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=-3.2167,114.5500" target="_blank"
+                            class="btn-read-more">Get Directions <i class="fas fa-location-arrow"></i></a>
+                    </div>
+                </article>
+
+                <hr class="article-divider">
+
+                <!-- 3. MASJID RAYA -->
+                <article id="masjid-raya" class="attraction-article" data-lat="-3.3159" data-lng="114.5855"
+                    data-zoom="16">
+                    <h2 class="article-title">Masjid Raya Sabilal Muhtadin</h2>
+                    <img src="assets/images/masjid-raya.jpg" alt="Masjid Raya Sabilal Muhtadin">
+
+                    <div class="article-meta">
+                        <span class="meta-item"><i class="fas fa-mosque"></i> Religious Site</span>
+                    </div>
+
+                    <p>This is the largest mosque in Banjarmasin and a center for Islamic studies. Its unique
+                        architecture, resembling a blooming flower from above, and spacious grounds make it a peaceful
+                        place for worship and reflection.</p>
+                    <p>The mosque is surrounded by a park which is often used by locals for jogging and relaxation in
+                        the afternoon. The golden dome shines brilliantly under the tropical sun.</p>
+
+                    <div class="article-footer">
+                        <p><strong>Where:</strong> Jl. Jend Sudirman No.1, Antasan Besar</p>
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=-3.3159,114.5855" target="_blank"
+                            class="btn-read-more">Get Directions <i class="fas fa-location-arrow"></i></a>
+                    </div>
+                </article>
+
+                <hr class="article-divider">
+
+                <!-- 4. PULAU KEMBANG -->
+                <article id="pulau-kembang" class="attraction-article" data-lat="-3.3000" data-lng="114.5600"
+                    data-zoom="15">
+                    <h2 class="article-title">Pulau Kembang</h2>
+                    <img src="assets/images/kandang-seribu.jpg" alt="Pulau Kembang">
+
+                    <div class="article-meta">
+                        <span class="meta-item"><i class="fas fa-tree"></i> Nature Reserve</span>
+                    </div>
+
+                    <p>Pulau Kembang is a delta located in the middle of the Barito River. It is a habitat for
+                        long-tailed macaques (monkeys) and several species of birds. Legend says the island originated
+                        from the majestic shipwreck of the fireworks kingdom.</p>
+                    <p>Visitors can interact with the friendly monkeys and visit the old temple located on the island.
+                        It's a unique natural experience just a short boat ride from the city.</p>
+
+                    <div class="article-footer">
+                        <p><strong>Where:</strong> Barito River, near Floating Market</p>
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=-3.3000,114.5600" target="_blank"
+                            class="btn-read-more">Get Directions <i class="fas fa-location-arrow"></i></a>
+                    </div>
+                </article>
+
+                <hr class="article-divider">
+
+                <!-- 5. MENARA PANDANG -->
+                <article id="menara-pandang" class="attraction-article" data-lat="-3.3200" data-lng="114.5900"
+                    data-zoom="16">
+                    <h2 class="article-title">Menara Pandang</h2>
+                    <img src="assets/images/menara-pandang.jpg" alt="Menara Pandang">
+
+                    <div class="article-meta">
+                        <span class="meta-item"><i class="far fa-eye"></i> Observation Deck</span>
+                    </div>
+
+                    <p>Located at the Siring Tendean, the Menara Pandang (Viewing Tower) offers a panoramic view of the
+                        Martapura River and the city of Banjarmasin. It's a popular spot for tourists to enjoy the river
+                        breeze and watch the sunset.</p>
+                    <p>The area around the tower is lively, often filled with street food vendors and local performers
+                        during weekends.</p>
+
+                    <div class="article-footer">
+                        <p><strong>Where:</strong> Jl. Pierre Tendean, Banjarmasin</p>
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=-3.3200,114.5900" target="_blank"
+                            class="btn-read-more">Get Directions <i class="fas fa-location-arrow"></i></a>
+                    </div>
+                </article>
+
+                <hr class="article-divider">
+
+                <!-- 6. SIRING SUNGAI MARTAPURA -->
+                <article id="siring" class="attraction-article" data-lat="-3.3210" data-lng="114.5910" data-zoom="16">
+                    <h2 class="article-title">Siring Sungai Martapura</h2>
+                    <img src="assets/images/siring.jpg" alt="Siring Sungai Martapura">
+
+                    <div class="article-meta">
+                        <span class="meta-item"><i class="fas fa-water"></i> Riverside Promenade</span>
+                    </div>
+
+                    <p>A beautiful riverside promenade perfect for relaxing. The Siring is the heartbeat of
+                        Banjarmasin's social life, where people gather to watch the river flow, take boat rides, and
+                        enjoy the cool evening air.</p>
+
+                    <div class="article-footer">
+                        <p><strong>Where:</strong> Along Martapura River</p>
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=-3.3210,114.5910" target="_blank"
+                            class="btn-read-more">Get Directions <i class="fas fa-location-arrow"></i></a>
+                    </div>
+                </article>
+
+                <hr class="article-divider">
+
+                <!-- 7. FESTIVAL JUKUNG HIAS -->
+                <article id="jukung-hias" class="attraction-article" data-lat="-3.3220" data-lng="114.5920"
+                    data-zoom="15">
+                    <h2 class="article-title">Festival Jukung Hias</h2>
+                    <img src="assets/images/jukung-hias.jpg" alt="Festival Jukung Hias">
+
+                    <div class="article-meta">
+                        <span class="meta-item"><i class="far fa-calendar-alt"></i> Annual Event</span>
+                    </div>
+
+                    <p>The Traditional Decorated Boat Festival is a vibrant cultural display where hundreds of boats are
+                        adorned with colorful ornaments and lights. It usually takes place during the anniversary of
+                        Banjarmasin or Independence Day.</p>
+
+                    <div class="article-footer">
+                        <p><strong>Where:</strong> Martapura River</p>
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=-3.3220,114.5920" target="_blank"
+                            class="btn-read-more">Get Directions <i class="fas fa-location-arrow"></i></a>
+                    </div>
+                </article>
+
+                <hr class="article-divider">
+
+                <!-- 8. BANJARMASIN ART WEEK -->
+                <article id="art-week" class="attraction-article" data-lat="-3.3260" data-lng="114.5980" data-zoom="16">
+                    <h2 class="article-title">Banjarmasin Art Week</h2>
+                    <img src="assets/images/banjarmasinWeekArt.jpg" alt="Banjarmasin Art Week">
+
+                    <div class="article-meta">
+                        <span class="meta-item"><i class="fas fa-paint-brush"></i> Art Exhibition</span>
+                    </div>
+
+                    <p>A celebration of local arts and creativity, featuring exhibitions, workshops, and performances by
+                        local artists. It's a great place to see the contemporary side of Banjarmasin's culture.</p>
+
+                    <div class="article-footer">
+                        <p><strong>Where:</strong> Siring Menara Pandang Area</p>
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=-3.3260,114.5980" target="_blank"
+                            class="btn-read-more">Get Directions <i class="fas fa-location-arrow"></i></a>
+                    </div>
+                </article>
+
+                <hr class="article-divider">
+
+                <!-- 9. CULTURAL EVENTS -->
+                <article id="cultural-events" class="attraction-article" data-lat="-3.3150" data-lng="114.5850"
+                    data-zoom="15">
+                    <h2 class="article-title">Cultural Events</h2>
+                    <img src="assets/images/agenda-hero.jpg" alt="Cultural Events">
+
+                    <div class="article-meta">
+                        <span class="meta-item"><i class="fas fa-drum"></i> Performances</span>
+                    </div>
+
+                    <p>Experience the rich traditions and performances of the Banjar people, including traditional
+                        dance, music, and theater. These events are held regularly at various venues across the city.
+                    </p>
+
+                    <div class="article-footer">
+                        <p><strong>Where:</strong> Various Locations</p>
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=-3.3150,114.5850" target="_blank"
+                            class="btn-read-more">Get Directions <i class="fas fa-location-arrow"></i></a>
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- RIGHT COLUMN: STICKY SIDEBAR -->
+            <div class="sidebar-column">
+                <div class="sticky-wrapper">
+                    <!-- MAP -->
+                    <div class="sidebar-map-container">
+                        <div id="sticky-map"></div>
+                        <div class="map-expander">
+                            <i class="fas fa-expand"></i> Expand Map
+                        </div>
+                    </div>
+
+                    <!-- NAVIGATION LIST -->
+                    <div class="sidebar-nav">
+                        <h3>In This Guide</h3>
+                        <ul id="sidebar-nav-list">
+                            <li><a href="#pasar-terapung" class="nav-item">Pasar Terapung</a></li>
+                            <li><a href="#jembatan-barito" class="nav-item">Jembatan Barito</a></li>
+                            <li><a href="#masjid-raya" class="nav-item">Masjid Raya</a></li>
+                            <li><a href="#pulau-kembang" class="nav-item">Pulau Kembang</a></li>
+                            <li><a href="#menara-pandang" class="nav-item">Menara Pandang</a></li>
+                            <li><a href="#siring" class="nav-item">Siring Martapura</a></li>
+                            <li><a href="#jukung-hias" class="nav-item">Festival Jukung</a></li>
+                            <li><a href="#art-week" class="nav-item">Art Week</a></li>
+                            <li><a href="#cultural-events" class="nav-item">Cultural Events</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER PLACEHOLDER -->
+    <div id="footer-placeholder"></div>
+
+    <!-- LEAFLET JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+    <!-- MAIN SCRIPT -->
+    <script src="assets/js/script.js"></script>
+
+</body>
+
+</html>

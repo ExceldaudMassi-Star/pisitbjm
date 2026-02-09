@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Culinary Details | Visit Banjarmasin</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <!-- LEAFLET CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+</head>
+
+<body>
+
+    <!-- NAVBAR PLACEHOLDER -->
+    <div id="navbar-placeholder"></div>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section" style="height: 50vh; min-height: 400px;">
+        <div class="video-container">
+            <div class="hero-image" style="background-image: url('assets/images/attractions-hero.jpg');"></div>
+            <div class="video-overlay"></div>
+        </div>
+        <div class="hero-content" style="margin-top: 80px;">
+            <h1>Taste the Flavors of Banjarmasin</h1>
+            <p>A culinary journey through South Kalimantan's most delicious dishes</p>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <section class="section-padding detail-page-section">
+        <div class="container attraction-detail-container">
+
+            <!-- LEFT COLUMN: CONTENT STREAM -->
+            <div class="content-column">
+
+                <!-- 1. SOTO BANJAR -->
+                <article id="soto-banjar" class="attraction-article" data-lat="-3.3197" data-lng="114.5939"
+                    data-zoom="15">
+                    <h2 class="article-title">Soto Banjar</h2>
+                    <img src="assets/images/soto-banjar.jpg" alt="Soto Banjar">
+
+                    <div class="article-meta">
+                        <span class="meta-item"><i class="fas fa-utensils"></i> Traditional Soup</span>
+                    </div>
+
+                    <p>Soto Banjar is the most famous traditional dish from South Kalimantan. It is a chicken soup
+                        spiced with aromatic ingredients such as star anise, cloves, cinnamon, and lemongrass. Unlike
+                        other Indonesian sotos, the broth is often enriched with milk or mashed potatoes, giving it a
+                        creamy texture.</p>
+                    <p>It is typically served with 'ketupat' (rice cakes), boiled eggs, shreds of chicken meat, and
+                        potato cakes (perkedel). A squeeze of lime juice adds a refreshing zest to the savory broth.</p>
+
+                    <div class="article-footer">
+                        <p><strong>Where to eat:</strong> Soto Bang Amat, Soto Bawah Jembatan</p>
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=-3.3150,114.5850" target="_blank"
+                            class="btn-read-more">Get Directions <i class="fas fa-location-arrow"></i></a>
+                    </div>
+                </article>
+
+                <hr class="article-divider">
+
+                <!-- 2. IKAN PATIN KUAH KUNING -->
+                <article id="ikan-patin" class="attraction-article" data-lat="-3.3200" data-lng="114.5900"
+                    data-zoom="15">
+                    <h2 class="article-title">Ikan Patin Kuah Kuning</h2>
+                    <img src="assets/images/ikan-patin.jpg" alt="Ikan Patin Kuah Kuning">
+
+                    <div class="article-meta">
+                        <span class="meta-item"><i class="fas fa-fish"></i> Fish Curry</span>
+                    </div>
+
+                    <p>Patin is a type of catfish found abundantly in the rivers of Kalimantan. In this dish, the fish
+                        is cooked in a rich, yellow soup made from turmeric, ginger, galangal, and other spices. The
+                        flavor is a perfect balance of savory, sour, and slightly spicy.</p>
+                    <p>The soft texture of the patin fish combined with the fresh, aromatic soup makes it a favorite
+                        lunch dish for locals. It is best enjoyed with warm steamed rice.</p>
+
+                    <div class="article-footer">
+                        <p><strong>Where to eat:</strong> RM Patin Bakar, Local Warungs</p>
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=-3.3200,114.5900" target="_blank"
+                            class="btn-read-more">Get Directions <i class="fas fa-location-arrow"></i></a>
+                    </div>
+                </article>
+
+                <hr class="article-divider">
+
+                <!-- 3. ES CAMPUR -->
+                <article id="es-campur" class="attraction-article" data-lat="-3.3210" data-lng="114.5910"
+                    data-zoom="15">
+                    <h2 class="article-title">Es Campur</h2>
+                    <img src="assets/images/es-campur.jpg" alt="Es Campur">
+
+                    <div class="article-meta">
+                        <span class="meta-item"><i class="fas fa-ice-cream"></i> Dessert</span>
+                    </div>
+
+                    <p>A refreshing dessert perfect for the tropical heat of Banjarmasin. Es Campur (Mixed Ice) consists
+                        of shaved ice topped with a variety of ingredients such as grass jelly, jackfruit, avocado,
+                        coconut meat, red beans, and fermented cassava (tape).</p>
+                    <p>It is sweetened with condensed milk and syrup, creating a colorful and delightful treat. It can
+                        be
+                        found anywhere from street vendors to high-end restaurants.</p>
+
+                    <div class="article-footer">
+                        <p><strong>Where to eat:</strong> Depot Es Campur, Street Vendors</p>
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=-3.3210,114.5910" target="_blank"
+                            class="btn-read-more">Get Directions <i class="fas fa-location-arrow"></i></a>
+                    </div>
+                </article>
+
+                <hr class="article-divider">
+
+                <!-- 4. KETUPAT KANDANGAN -->
+                <article id="ketupat-kandangan" class="attraction-article" data-lat="-3.3260" data-lng="114.5980"
+                    data-zoom="15">
+                    <h2 class="article-title">Ketupat Kandangan</h2>
+                    <img src="assets/images/ketupat-kandangan.jpg" alt="Ketupat Kandangan">
+
+                    <div class="article-meta">
+                        <span class="meta-item"><i class="fas fa-utensils"></i> Traditional Dish</span>
+                    </div>
+
+                    <p>Originating from Kandangan, a town near Banjarmasin, this dish features rice cakes (ketupat)
+                        served with roasted snakehead fish (ikan haruan) in a creamy, coconut milk-based soup. The fish
+                        is grilled before being cooked in the broth, giving it a distinctive smoky flavor.</p>
+                    <p>It is a hearty meal often eaten for breakfast or lunch. The richness of the coconut milk and the
+                        smoky fish create a unique culinary experience.</p>
+
+                    <div class="article-footer">
+                        <p><strong>Where to eat:</strong> Warung Ketupat Kandangan</p>
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=-3.3260,114.5980" target="_blank"
+                            class="btn-read-more">Get Directions <i class="fas fa-location-arrow"></i></a>
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- RIGHT COLUMN: STICKY SIDEBAR -->
+            <div class="sidebar-column">
+                <div class="sticky-wrapper">
+                    <!-- MAP -->
+                    <div class="sidebar-map-container">
+                        <div id="sticky-map"></div>
+                        <div class="map-expander">
+                            <i class="fas fa-expand"></i> Expand Map
+                        </div>
+                    </div>
+
+                    <!-- NAVIGATION LIST -->
+                    <div class="sidebar-nav">
+                        <h3>In This Guide</h3>
+                        <ul id="sidebar-nav-list">
+                            <li><a href="#soto-banjar" class="nav-item">Soto Banjar</a></li>
+                            <li><a href="#ikan-patin" class="nav-item">Ikan Patin</a></li>
+                            <li><a href="#es-campur" class="nav-item">Es Campur</a></li>
+                            <li><a href="#ketupat-kandangan" class="nav-item">Ketupat Kandangan</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER PLACEHOLDER -->
+    <div id="footer-placeholder"></div>
+
+    <!-- LEAFLET JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+    <!-- MAIN SCRIPT -->
+    <script src="assets/js/script.js"></script>
+
+</body>
+
+</html>

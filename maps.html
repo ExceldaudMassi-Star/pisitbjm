@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Map | Visit Banjarmasin</title>
+
+    <!-- CSS Dependencies -->
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+    <!-- Page Specific CSS -->
+    <link rel="stylesheet" href="assets/css/maps.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div id="navbar-placeholder"></div>
+
+    <!-- MAIN MAP CONTAINER -->
+    <div class="main-map-container">
+
+        <!-- SIDEBAR FILTERS (Bottom Left) -->
+        <div class="map-sidebar">
+            <h3>Explore Filters</h3>
+
+            <div class="filter-group">
+                <label class="filter-item">
+                    <input type="checkbox" class="filter-checkbox" checked id="filter-attractions">
+                    <div class="filter-icon icon-attraction"><i class="fas fa-map-marker-alt"></i></div>
+                    <span class="filter-label">Attractions</span>
+                </label>
+
+                <label class="filter-item">
+                    <input type="checkbox" class="filter-checkbox" checked id="filter-culinary">
+                    <div class="filter-icon icon-culinary"><i class="fas fa-utensils"></i></div>
+                    <span class="filter-label">Culinary</span>
+                </label>
+
+                <label class="filter-item">
+                    <input type="checkbox" class="filter-checkbox" checked id="filter-sports">
+                    <div class="filter-icon icon-sport"><i class="fas fa-running"></i></div>
+                    <span class="filter-label">Sports</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- SCROLL TO FOOTER BUTTON (Bottom Right) -->
+        <a href="#footer-placeholder" class="scroll-down-btn" title="Scroll to Footer">
+            <i class="fas fa-chevron-down"></i>
+        </a>
+
+        <!-- MAP DIV -->
+        <div id="interactive-map"></div>
+    </div>
+
+    <!-- FOOTER -->
+    <div id="footer-placeholder"></div>
+
+    <!-- JS Dependencies -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+    <!-- Main Script -->
+    <script src="assets/js/script.js"></script>
+
+    <!-- Page Specific Script -->
+    <script src="assets/js/maps.js"></script>
+
+</body>
+
+</html>
